@@ -36,10 +36,10 @@ window.WEDDING_CONFIG = {
     region: '韶关'
   },
 
-  // 视频：从腾讯云服务器高速流式加载
+  // 视频：从本地 GitHub 极速加载高清婚礼先导片
   video: {
-    src: 'http://106.53.51.178/assets/video/wedding.mp4',
-    poster: '',
+    src: 'assets/video/wedding.mp4',
+    poster: 'assets/master_cover_poster.jpg',
     // 视频自带的背景音乐：播放视频时自动暂停页面 BGM
     hasOwnAudio: true
   },

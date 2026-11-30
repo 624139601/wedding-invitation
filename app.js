@@ -74,17 +74,23 @@
     // 视频
     var video = $('weddingVideo');
     var src = (CFG.video && CFG.video.src) || '';
-    $('videoSource').setAttribute('src', src);
-    if (CFG.video && CFG.video.poster) video.setAttribute('poster', CFG.video.poster);
-    video.load();
+    if (src) {
+      video.src = src;
+      var vs = $('videoSource');
+      if (vs) vs.src = src;
+      if (CFG.video && CFG.video.poster) video.poster = CFG.video.poster;
+      video.load();
+    }
 
     $('videoFallbackPath').textContent = src;
 
     // 背景音乐
     var m = (CFG.music && CFG.music.src) || '';
     if (m) {
-      $('bgAudioSource').setAttribute('src', m);
-      $('bgAudio').load();
+      audio.src = m;
+      var as = $('bgAudioSource');
+      if (as) as.src = m;
+      audio.load();
     }
 
     renderZones();
@@ -358,17 +364,21 @@
   var musicOn = false;
 
   function playMusic() {
-    if (!audio.getAttribute('src')) {
-      var s = audio.querySelector('source');
-      if (!s || !s.getAttribute('src')) return;
-    }
-    audio.play().then(function () {
+    var m = (CFG.music && CFG.music.src) || 'assets/music/its-you.mp3';
+    if (!audio.src) audio.src = m;
+    var p = audio.play();
+    if (p && p.then) {
+      p.then(function () {
+        musicOn = true;
+        musicBtn.classList.add('playing');
+      }).catch(function () {
+        musicOn = false;
+        musicBtn.classList.remove('playing');
+      });
+    } else {
       musicOn = true;
       musicBtn.classList.add('playing');
-    }).catch(function () {
-      musicOn = false;
-      musicBtn.classList.remove('playing');
-    });
+    }
   }
   function pauseMusic() {
     audio.pause();
@@ -378,6 +388,29 @@
   musicBtn.addEventListener('click', function () {
     if (musicOn) pauseMusic(); else playMusic();
   });
+
+  // 微信与移动端自动播放支持
+  function tryAutoPlayAudio() {
+    if (typeof WeixinJSBridge === 'object' && typeof WeixinJSBridge.invoke === 'function') {
+      playMusic();
+    } else {
+      document.addEventListener('WeixinJSBridgeReady', function () {
+        playMusic();
+      }, false);
+    }
+  }
+  tryAutoPlayAudio();
+
+  // 任意首次触摸/点击解锁音频
+  var unlockFirstTouch = function () {
+    if (!musicOn) {
+      playMusic();
+    }
+    document.removeEventListener('touchstart', unlockFirstTouch);
+    document.removeEventListener('click', unlockFirstTouch);
+  };
+  document.addEventListener('touchstart', unlockFirstTouch, { passive: true });
+  document.addEventListener('click', unlockFirstTouch, { passive: true });
 
   // ---------------- 5. 开屏信封 ----------------
   function openEnvelope() {
