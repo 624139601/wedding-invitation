@@ -257,7 +257,7 @@
     });
   });
 
-  // ---------------- 3. 冬日漫天飘雪、冰晶与金尘 ----------------
+  // ---------------- 3. 冬日漫天飘雪、冰晶与金尘（超低功耗极速渲染） ----------------
   (function snow() {
     var canvas = $('snowCanvas');
     if (!canvas) return;
@@ -265,33 +265,28 @@
     if (reduce) return;
 
     var ctx = canvas.getContext('2d');
-    var W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W, H;
     function resize() {
       W = window.innerWidth; H = window.innerHeight;
-      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.width = W; canvas.height = H;
       canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
     window.addEventListener('resize', resize);
 
-    var count = W < 420 ? 38 : 52;
+    var count = W < 420 ? 18 : 28;
     var particles = [];
     for (var i = 0; i < count; i++) {
-      var isCrystal = Math.random() < 0.22;
-      var isGold = !isCrystal && Math.random() < 0.4;
+      var isGold = Math.random() < 0.45;
       particles.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        r: isCrystal ? (Math.random() * 4 + 5) : (Math.random() * 2.5 + 0.8),
-        vy: isCrystal ? (Math.random() * 0.45 + 0.2) : (Math.random() * 0.75 + 0.25),
-        vx: Math.random() * 0.4 - 0.2,
+        r: isGold ? (Math.random() * 2 + 1) : (Math.random() * 2.8 + 1.2),
+        vy: Math.random() * 0.6 + 0.3,
+        vx: Math.random() * 0.3 - 0.15,
         swing: Math.random() * Math.PI * 2,
-        swingSpeed: Math.random() * 0.02 + 0.01,
-        a: Math.random() * 0.5 + 0.35,
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.02,
-        isCrystal: isCrystal,
+        swingSpeed: Math.random() * 0.015 + 0.01,
+        a: Math.random() * 0.45 + 0.35,
         isGold: isGold
       });
     }
@@ -302,56 +297,28 @@
       if (running) requestAnimationFrame(tick);
     });
 
-    function drawSnowCrystal(ctx, x, y, size, alpha, rot) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rot);
-      ctx.strokeStyle = 'rgba(235, 245, 255, ' + (alpha * 0.85) + ')';
-      ctx.lineWidth = 1;
-      for (var a = 0; a < 3; a++) {
-        ctx.beginPath();
-        ctx.moveTo(-size, 0); ctx.lineTo(size, 0);
-        ctx.stroke();
-        // 小分支
-        var branch = size * 0.5;
-        ctx.beginPath();
-        ctx.moveTo(branch, 0); ctx.lineTo(branch + 2.5, -2.5);
-        ctx.moveTo(branch, 0); ctx.lineTo(branch + 2.5, 2.5);
-        ctx.moveTo(-branch, 0); ctx.lineTo(-branch - 2.5, -2.5);
-        ctx.moveTo(-branch, 0); ctx.lineTo(-branch - 2.5, 2.5);
-        ctx.stroke();
-        ctx.rotate(Math.PI / 3);
-      }
-      ctx.restore();
-    }
-
     function tick() {
       if (!running) return;
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
         p.swing += p.swingSpeed;
-        var curX = p.x + Math.sin(p.swing) * 2.5;
+        var curX = p.x + Math.sin(p.swing) * 2;
         
-        if (p.isCrystal) {
-          p.rot += p.vrot;
-          drawSnowCrystal(ctx, curX, p.y, p.r, p.a, p.rot);
+        ctx.beginPath();
+        ctx.arc(curX, p.y, p.r, 0, Math.PI * 2);
+        if (p.isGold) {
+          ctx.fillStyle = 'rgba(229,195,120,' + p.a + ')';
         } else {
-          ctx.beginPath();
-          ctx.arc(curX, p.y, p.r, 0, Math.PI * 2);
-          if (p.isGold) {
-            ctx.fillStyle = 'rgba(229,195,120,' + p.a + ')';
-          } else {
-            ctx.fillStyle = 'rgba(240,248,255,' + (p.a * 0.8) + ')';
-          }
-          ctx.fill();
+          ctx.fillStyle = 'rgba(240,248,255,' + (p.a * 0.75) + ')';
         }
+        ctx.fill();
 
         p.y += p.vy;
         p.x += p.vx;
-        if (p.y > H + 15) { p.y = -15; p.x = Math.random() * W; }
-        if (p.x > W + 15) p.x = -15;
-        if (p.x < -15) p.x = W + 15;
+        if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
+        if (p.x > W + 10) p.x = -10;
+        if (p.x < -10) p.x = W + 10;
       }
       requestAnimationFrame(tick);
     }
