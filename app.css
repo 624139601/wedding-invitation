@@ -650,11 +650,11 @@ select.form-control option {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  align-items: start;
+  align-items: stretch;
 }
 .gallery-sub-frame {
   width: 100%;
-  height: auto;
+  aspect-ratio: 3 / 4;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid rgba(229, 195, 120, 0.4);
@@ -663,8 +663,8 @@ select.form-control option {
 }
 .gallery-sub-frame img {
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 .gallery-caption {
