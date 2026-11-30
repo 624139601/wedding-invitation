@@ -69,7 +69,7 @@
     txt($('venueName'), v.name || '');
     txt($('venueAddress'), (v.address || '') + (v.hall ? ' · ' + v.hall : ''));
 
-    document.title = names + ' · 婚礼与冬日游园会邀请函';
+    document.title = names + ' · 婚礼邀请函';
 
     // 视频
     var video = $('weddingVideo');
