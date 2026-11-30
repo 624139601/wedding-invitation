@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <defs>
+    <!-- 冷杉松针与枝条分支 -->
+    <g id="fir-branch">
+      <path d="M0,0 Q20,-30 40,-60 M10,-12 Q2,-24 0,-30 M15,-20 Q25,-32 28,-36 M24,-35 Q14,-45 10,-50 M30,-44 Q38,-54 42,-58" 
+            stroke="rgba(245, 220, 160, 0.09)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- 雪山微型山脊线 -->
+    <g id="mountain-ridge">
+      <path d="M-60,0 L-20,-35 L0,-20 L25,-45 L60,0 M-20,-35 L-5,0 M25,-45 L15,0" 
+            stroke="rgba(245, 220, 160, 0.08)" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+    </g>
+    <!-- 复古雪花晶体 -->
+    <g id="crystal-flake">
+      <path d="M0,-16 L0,16 M-16,0 L16,0 M-11,-11 L11,11 M-11,11 L11,-11" 
+            stroke="rgba(245, 220, 160, 0.07)" stroke-width="1" fill="none"/>
+      <circle cx="0" cy="0" r="2.5" fill="rgba(245, 220, 160, 0.08)"/>
+    </g>
+  </defs>
+
+  <!-- 中心四方平铺冷杉与雪山微纹 -->
+  <use href="#mountain-ridge" x="180" y="70" />
+  <use href="#mountain-ridge" x="180" y="290" />
+  <use href="#mountain-ridge" x="0" y="180" />
+  <use href="#mountain-ridge" x="360" y="180" />
+
+  <use href="#fir-branch" x="80" y="140" transform="rotate(25 80 140)" />
+  <use href="#fir-branch" x="280" y="140" transform="scale(-1, 1) translate(-360, 0) rotate(25 80 140)" />
+  <use href="#fir-branch" x="80" y="320" transform="rotate(-15 80 320)" />
+  <use href="#fir-branch" x="280" y="320" transform="scale(-1, 1) translate(-360, 0) rotate(-15 80 320)" />
+
+  <use href="#crystal-flake" x="180" y="180" />
+  <use href="#crystal-flake" x="0" y="0" />
+  <use href="#crystal-flake" x="360" y="0" />
+  <use href="#crystal-flake" x="0" y="360" />
+  <use href="#crystal-flake" x="360" y="360" />
+</svg>
