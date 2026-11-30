@@ -782,3 +782,67 @@ body {
   transform: scale(-1, -1);
 }
 
+/* ============ 全局大图预览 Lightbox ============ */
+.image-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(10, 2, 4, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.image-lightbox.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.image-lightbox img {
+  max-width: 96vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(229, 195, 120, 0.3);
+  transform: scale(0.92);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-lightbox.show img {
+  transform: scale(1);
+}
+
+.image-lightbox::after {
+  content: '✕ 点击任意位置关闭';
+  position: absolute;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold-light);
+  font-size: 13px;
+  letter-spacing: 2px;
+  background: rgba(36, 6, 12, 0.7);
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(229, 195, 120, 0.3);
+  pointer-events: none;
+}
+
+/* 提示可点击查看大图 */
+.milestone-center-photo img,
+.gallery-main-frame img,
+.gallery-sub-frame img,
+.childhood-avatar-box img {
+  cursor: zoom-in;
+}
+

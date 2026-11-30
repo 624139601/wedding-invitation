@@ -59,7 +59,7 @@
     
     var hd = $('heroDate');
     if (hd) {
-      hd.innerHTML = '<span class="badge-date">2026.12.26 星期六</span><span class="badge-time">17:00 迎宾入场 ✦ 18:30 晚宴开席</span>';
+      hd.innerHTML = '<span class="badge-date">2026.12.26 星期六</span><span class="badge-time">16:30 迎宾入场 ✦ 18:30 晚宴开席</span>';
     }
     
     txt($('envTip'), (CFG.dateShort || '') + ' · 婚礼邀请函');
@@ -796,6 +796,43 @@
       })
       .catch(function () {});
   }
+
+  // ---------------- 8. 全站图片点击大图放大预览 (Lightbox) ----------------
+  (function initLightbox() {
+    var lightbox = $('imageLightbox');
+    var lbImg = $('lightboxImg');
+    if (!lightbox || !lbImg) return;
+
+    function openLightbox(src) {
+      if (!src) return;
+      lbImg.src = src;
+      lightbox.classList.add('show');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('show');
+      setTimeout(function () { lbImg.src = ''; }, 300);
+    }
+
+    lightbox.addEventListener('click', closeLightbox);
+
+    // 绑定全站所有可预览照片（画廊、里程碑合照、童年大头贴）
+    var previewSelectors = [
+      '.milestone-center-photo img',
+      '.gallery-main-frame img',
+      '.gallery-sub-frame img',
+      '.childhood-avatar-box img',
+      '.envelope-poster-img'
+    ];
+
+    document.querySelectorAll(previewSelectors.join(',')).forEach(function (img) {
+      img.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var fullSrc = img.getAttribute('src');
+        openLightbox(fullSrc);
+      });
+    });
+  })();
 
   // 启动
   renderConfig();
