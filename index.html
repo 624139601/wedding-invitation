@@ -1,47 +1,477 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#2D080E">
-  <meta name="format-detection" content="telephone=no">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <title>陈光烨 &amp; 贺瑶瑶 · 婚礼邀请函</title>
-  <meta name="description" content="2026.12.26 · 韶关始兴石湖酒店 · 诚挚邀请您见证我们的幸福时刻。">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://guangye-yaoyao-wedding.cn/">
-  <meta property="og:title" content="陈光烨 &amp; 贺瑶瑶 · 婚礼邀请函">
-  <meta property="og:description" content="2026.12.26 韶关始兴石湖酒店 · 诚邀您见证我们的幸福时刻">
-  <meta property="og:image" content="https://guangye-yaoyao-wedding.cn/assets/share_thumb.jpg">
-  <meta itemprop="name" content="陈光烨 &amp; 贺瑶瑶 · 婚礼邀请函">
-  <meta itemprop="description" content="2026.12.26 韶关始兴石湖酒店 · 诚邀您见证我们的幸福时刻">
-  <meta itemprop="image" content="https://guangye-yaoyao-wedding.cn/assets/share_thumb.jpg">
-  <link rel="apple-touch-icon" href="https://guangye-yaoyao-wedding.cn/assets/share_thumb.jpg">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&amp;family=Noto+Serif+SC:wght@300;400;600;700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261201_6">
-  <link rel="stylesheet" href="app.css?v=20261201_6">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#2D080E">
+    <meta name="format-detection" content="telephone=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>陈光烨 &amp; 贺瑶瑶 · 婚礼邀请函</title>
+    <meta name="description" content="2026.12.26 · 韶关始兴石湖酒店 · 诚挚邀请您见证我们的幸福时刻。">
+
+    <!-- 微信与社交网络分享卡片元数据 (Open Graph & QQ/WeChat Card) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://guangye-yaoyao-wedding.cn/">
+    <meta property="og:title" content="陈光烨 &amp; 贺瑶瑶 · 婚礼邀请函">
+    <meta property="og:description" content="2026.12.26 韶关始兴石湖酒店 · 诚邀您见证我们的幸福时刻">
+    <meta property="og:image" content="https://guangye-yaoyao-wedding.cn/assets/share_thumb.jpg">
+    <meta itemprop="name" content="陈光烨 &amp; 贺瑶瑶 · 婚礼邀请函">
+    <meta itemprop="description" content="2026.12.26 韶关始兴石湖酒店 · 诚邀您见证我们的幸福时刻">
+    <meta itemprop="image" content="https://guangye-yaoyao-wedding.cn/assets/share_thumb.jpg">
+    <link rel="apple-touch-icon" href="https://guangye-yaoyao-wedding.cn/assets/share_thumb.jpg">
+
+    <!-- 字体：系统原生高清衬线与宋体，免除外部网络阻塞，极速首屏秒开 -->
+    <link rel="stylesheet" href="styles.css?v=20261201_8">
+    <link rel="stylesheet" href="app.css?v=20261201_8">
 </head>
 <body>
-  <canvas id="snowCanvas"></canvas>
-  <audio id="bgAudio" loop preload="none" playsinline webkit-playsinline><source id="bgAudioSource" src="" type="audio/mpeg"></audio>
-  <div class="music-btn" id="musicToggle" role="button" aria-label="背景音乐开关" title="背景音乐"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
-  <div class="envelope-screen" id="envelopeScreen"><div class="envelope-poster-wrap" id="openInviteBtn" role="button" aria-label="轻触任意位置开启邀请函"><img src="assets/master_cover_poster.jpg" alt="陈光烨 &amp; 贺瑶瑶 · 婚礼邀请函" class="envelope-poster-img" fetchpriority="high" decoding="sync"></div></div>
-  <div class="app-container"><div class="content-wrap">
-    <div class="hero-header"><h1 class="hero-names" id="heroNames">陈光烨 &amp; 贺瑶瑶</h1><div class="hero-en">Wedding &amp; Winter Carnival</div><div class="hero-date-badge" id="heroDate"><span class="badge-date">2026.12.26 星期六</span><span class="badge-time">16:30 迎宾入场 ✦ 18:30 晚宴开席</span></div></div>
-    <div class="glass-card story-card"><div class="story-quote-mark">“</div><div class="card-title" style="justify-content:center; margin-bottom:12px;">写在婚礼前的话</div><div class="story-body"><p class="story-p">在漫长的时光与旅途中<br>我们找到了彼此的同频与笃定</p><p class="story-p">从新疆雪山下的纯白誓言<br>到初冬岭南的炊烟暖意</p><p class="story-p">这一次，我们只想办一场属于彼此的<br>「游园聚会」</p><p class="story-p">没有繁复拘束的流程<br>只愿大家在轻松惬意里，吃好喝好、尽兴玩闹</p><p class="story-p">诚挚邀请您<br>来见证并分享这份最纯粹的喜悦</p></div><div class="story-signature">GUANGYE &amp; YAOYAO · WITH LOVE</div></div>
-    <div class="glass-card" id="videoSection"><div class="card-header"><div class="card-title">🎬 婚礼视频请柬</div><div class="card-subtitle">25S 电影先导预告 · WEDDING FILM</div></div><div class="video-wrapper"><video id="weddingVideo" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="none" controls poster=""><source id="videoSource" src="" type="video/mp4">您的浏览器暂不支持播放该视频</video><div class="video-overlay-poster" id="videoOverlay"><div class="play-big-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="video-tip">25s 婚礼电影请柬 · BGM《It's You》</div></div><div class="video-fallback" id="videoFallback"><div style="font-size:28px;">🎞️</div><div id="videoFallbackText">视频请柬加载中…</div><code id="videoFallbackPath"></code></div></div></div>
-    <div class="glass-card milestone-card"><div class="card-header"><div class="card-title">📖 我们的故事 · 从校园到婚纱</div><div class="card-subtitle">OUR LOVE MILESTONES</div></div><div class="milestone-item"><div class="milestone-date">2020.10.28 <span>相恋</span></div><div class="milestone-tagline">&lt; 于万千人海，有幸在校园遇见你 &gt;</div></div><div class="milestone-center-photo" style="margin:14px 0;"><img src="assets/gallery/engagement_toast.jpg" alt="陈光烨 &amp; 贺瑶瑶 · 订婚举杯欢聚" loading="lazy" decoding="async"></div><div class="milestone-item"><div class="milestone-date">2026.06.21 <span>订婚</span></div><div class="milestone-tagline">&lt; 予你期许，共赴将来 &gt;</div></div><div class="milestone-center-photo" style="margin:14px 0;"><img src="assets/gallery/img_5199.jpg" alt="陈光烨 &amp; 贺瑶瑶 · 新疆雪山主婚纱照" loading="lazy" decoding="async"></div><div class="milestone-item"><div class="milestone-date">2026.12.26 <span>结婚</span></div><div class="milestone-tagline">&lt; 从学校走进婚姻的殿堂，岁岁年年皆是你 &gt;</div></div></div>
-    <div class="glass-card"><div class="card-header"><div class="card-title">📷 我们的浪漫印记</div><div class="card-subtitle">PHOTO GALLERY</div></div><div class="gallery-chapters-wrap"><div class="gallery-chapter-box"><div class="gallery-chapter-tag">CHAPTER 01 · 青葱校园</div><div class="gallery-main-frame" style="margin-bottom:10px;"><img src="assets/gallery/grad_undergrad.jpg" alt="本科毕业合影" class="gallery-full-img" loading="lazy" decoding="async"></div><div class="gallery-dual-frames"><div class="gallery-sub-frame"><img src="assets/gallery/grad_lake_bench.jpg" alt="校园湖畔长椅背影" loading="lazy" decoding="async"></div><div class="gallery-sub-frame"><img src="assets/gallery/grad_master.jpg" alt="研究生毕业手捧花合影" loading="lazy" decoding="async"></div></div><div class="gallery-caption">“从校园初见，到硕士毕业时身旁的每一次笃定相伴”</div></div><div class="gallery-chapter-box"><div class="gallery-chapter-tag">CHAPTER 02 · 携手走过的路</div><div class="gallery-main-frame" style="margin-bottom:10px;"><img src="assets/gallery/travel_beach_ship.jpg" alt="海边看海背影与轮船" class="gallery-full-img" loading="lazy" decoding="async"></div><div class="gallery-dual-frames"><div class="gallery-sub-frame"><img src="assets/gallery/travel_changsha_parallel.jpg" alt="长沙打卡旅行自拍" loading="lazy" decoding="async"></div><div class="gallery-sub-frame"><img src="assets/gallery/travel_hogwarts_parallel.jpg" alt="霍格沃茨魔法城堡夜景" loading="lazy" decoding="async"></div></div><div class="gallery-caption">“相伴六载，走过许多城市与山海，最美的风景依然是身旁的你”</div></div><div class="gallery-chapter-box"><div class="gallery-chapter-tag">CHAPTER 03 · 执手领证</div><div class="gallery-main-frame" style="margin-bottom:10px;"><img src="assets/gallery/proposal_veil.jpg" alt="浪漫求婚现场头纱合影" class="gallery-full-img" loading="lazy" decoding="async"></div><div class="gallery-dual-frames"><div class="gallery-sub-frame"><img src="assets/gallery/mcdonalds_proposal.jpg" alt="Marry Me &amp; Yes I do 求婚手牌" loading="lazy" decoding="async"></div><div class="gallery-sub-frame"><img src="assets/gallery/wedding_cert.jpg" alt="大红喜字结婚证" loading="lazy" decoding="async"></div></div><div class="gallery-caption">“从学校走进婚姻的殿堂，余生请多关照”</div></div></div></div>
-    <div class="glass-card"><div class="card-header"><div class="card-title">📍 婚礼时间与地点</div><div class="card-subtitle">LOCATION &amp; COUNTDOWN</div></div><div class="hotel-name" id="venueName">韶关始兴石湖酒店</div><div class="hotel-address" id="venueAddress">广东省韶关市始兴县 · 石湖酒店</div><div class="nav-btn-group" id="navGroup"><a class="nav-btn" id="navAmap" href="#" target="_blank" rel="noopener">🧭 高德地图导航</a><a class="nav-btn" id="navQQ" href="#" target="_blank" rel="noopener">🗺️ 腾讯地图导航</a></div><div class="countdown-grid" id="countdownGrid"><div class="count-unit"><div class="count-num" id="cdDays">--</div><div class="count-label">DAYS 天</div></div><div class="count-unit"><div class="count-num" id="cdHours">--</div><div class="count-label">HOURS 时</div></div><div class="count-unit"><div class="count-num" id="cdMinutes">--</div><div class="count-label">MINS 分</div></div><div class="count-unit"><div class="count-num" id="cdSeconds">--</div><div class="count-label">SECS 秒</div></div></div></div>
-    <div class="glass-card"><div class="card-header"><div class="card-title">⏳ 婚礼流程</div><div class="card-subtitle">WEDDING SCHEDULE</div></div><div class="timeline-wrap"><div class="timeline-node"><div class="timeline-time">16:30</div><div class="timeline-title">迎宾入场 · 签到留念</div><div class="timeline-detail">新人迎宾，拍摄签到，领取互动道具与专属心意</div></div><div class="timeline-node"><div class="timeline-time">17:30</div><div class="timeline-title">冬日游园 · 自由欢聚</div><div class="timeline-detail">沉浸式游园互动体验，享用精美茶歇与特调饮品</div></div><div class="timeline-node"><div class="timeline-time">18:30</div><div class="timeline-title">晚宴开席 · 举杯同庆</div><div class="timeline-detail">晚筵正式开席，围坐畅叙，举杯共度温暖良辰</div></div></div></div>
-    <div class="glass-card" id="rsvpSection"><div class="card-header"><div class="card-title">💌 宾客出席回执</div><div class="card-subtitle">RSVP</div></div><div class="pill-soft" id="rsvpDeadline">请于 12 月 18 日前回复</div><div class="submitted-card" id="submittedCard"><div class="submitted-emoji">💌</div><div class="submitted-title">回执已收到，谢谢你！</div><div class="submitted-detail" id="submittedDetail"></div><button type="button" class="btn-ghost" id="editRsvpBtn">修改我的回执</button></div><form id="rsvpForm" novalidate><div class="form-group"><label class="form-label" for="guestName">您的姓名 <span class="req">*</span></label><input type="text" id="guestName" class="form-control" maxlength="20" autocomplete="name" placeholder="请输入您的真实姓名"></div><div class="form-group"><label class="form-label" for="guestPhone">手机号 <span class="req">*</span></label><input type="tel" id="guestPhone" class="form-control" maxlength="11" inputmode="numeric" autocomplete="tel" placeholder="11 位手机号，便于接送与住宿联络"></div><div class="form-group"><label class="form-label">是否出席 <span class="req">*</span></label><div class="radio-pills"><label><input type="radio" name="attendStatus" value="attend" checked><div class="radio-pill-label">💍 欣然出席</div></label><label><input type="radio" name="attendStatus" value="decline"><div class="radio-pill-label">💌 遗憾祝福</div></label></div></div><div class="form-group"><label class="form-label" for="guestBlessing">给我们的祝福</label><textarea id="guestBlessing" rows="3" class="form-control" maxlength="200" placeholder="写一句想对光烨和瑶瑶说的话"></textarea></div><button type="submit" class="submit-btn" id="submitBtn">✨ 确认提交回执</button></form></div>
-    <div class="footer-wrap"><div>CHEN GUANGYE &amp; HE YAOYAO</div><div style="margin-top:4px;">2026.12.26 · SHIXING · SHAOGUAN</div><a class="admin-trigger" href="admin.html">新人后台 · 回执统计</a></div>
-  </div></div>
-  <div class="modal-mask" id="successModal"><div class="success-box"><div class="success-icon">🎉</div><div class="success-title" id="successTitle">回执提交成功</div><div class="success-desc" id="successDesc">谢谢你！我们已经收到你的回复，期待 12 月 26 日在冬日游园会见到你。</div><button class="modal-close-btn" id="successCloseBtn">返回请柬</button></div></div>
-  <div class="toast" id="toast"></div><div id="imageLightbox" class="image-lightbox"><img id="lightboxImg" src="" alt="预览大图"></div>
-  <script src="config.js?v=20261201_6"></script>
-  <script src="app.js?v=20261201_6"></script>
+
+    <!-- 微信内置浏览器分享抓取首图 (300x300) -->
+    <div style="display:none; position:absolute; top:-9999px; left:-9999px; width:0; height:0; overflow:hidden;">
+        <img src="assets/share_thumb.jpg" alt="陈光烨 &amp; 贺瑶瑶 婚礼邀请函" width="300" height="300">
+    </div>
+
+    <!-- 背景飘雪 / 金色星尘 -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- 背景音乐 -->
+    <audio id="bgAudio" loop preload="none" playsinline webkit-playsinline>
+        <source id="bgAudioSource" src="" type="audio/mpeg">
+    </audio>
+    <div class="music-btn" id="musicToggle" role="button" aria-label="背景音乐开关" title="背景音乐">
+        <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+    </div>
+
+    <!-- ============ 开屏：图文一体化·高定大图封面邀请函 ============ -->
+    <div class="envelope-screen" id="envelopeScreen" onclick="if(window.openEnvelope){window.openEnvelope();}else{this.classList.add('opened');setTimeout(function(){var s=document.getElementById('envelopeScreen');if(s){s.style.display='none';s.style.visibility='hidden';}},600);}" style="cursor:pointer; touch-action:manipulation;">
+        <div class="envelope-poster-wrap" id="openInviteBtn" role="button" aria-label="轻触任意位置开启邀请函">
+            <!-- 核心：图文深度融合、古典宋体定制的 2K 高定封面大图 -->
+            <img src="assets/master_cover_poster.jpg" alt="陈光烨 &amp; 贺瑶瑶 · 婚礼邀请函" class="envelope-poster-img" fetchpriority="high" decoding="sync">
+        </div>
+    </div>
+
+    <!-- ============ 主内容 ============ -->
+    <div class="app-container">
+        <div class="content-wrap">
+
+            <!-- 1. 新人信息（已取消顶部独立Logo） -->
+            <div class="hero-header">
+                <h1 class="hero-names" id="heroNames">陈光烨 &amp; 贺瑶瑶</h1>
+                <div class="hero-en">Wedding &amp; Winter Carnival</div>
+                <div class="hero-date-badge" id="heroDate">
+                    <span class="badge-date">2026.12.26 星期六</span>
+                    <span class="badge-time">16:30 迎宾入场 ✦ 18:30 晚宴开席</span>
+                </div>
+            </div>
+
+            <!-- 1.5 走心新人寄语（选项1定稿版） -->
+            <div class="glass-card story-card">
+                <div class="story-quote-mark">“</div>
+                <div class="card-title" style="justify-content:center; margin-bottom:12px;">写在婚礼前的话</div>
+                <div class="story-body">
+                    <p class="story-p">在漫长的时光与旅途中<br>我们找到了彼此的同频与笃定</p>
+                    <p class="story-p">从新疆雪山下的纯白誓言<br>到初冬岭南的炊烟暖意</p>
+                    <p class="story-p">这一次，我们只想办一场属于彼此的<br>「游园聚会」</p>
+                    <p class="story-p">没有繁复拘束的流程<br>只愿大家在轻松惬意里，吃好喝好、尽兴玩闹</p>
+                    <p class="story-p">诚挚邀请您<br>来见证并分享这份最纯粹的喜悦</p>
+                </div>
+                <div class="story-signature">GUANGYE &amp; YAOYAO · WITH LOVE</div>
+            </div>
+
+            <!-- 2. 婚礼视频请柬（25s 高清先导片） -->
+            <div class="glass-card" id="videoSection">
+                <div class="card-header">
+                    <div class="card-title">🎬 婚礼视频请柬</div>
+                    <div class="card-subtitle">25S 电影先导预告 · WEDDING FILM</div>
+                </div>
+                <div class="video-wrapper">
+                    <video id="weddingVideo"
+                           playsinline
+                           webkit-playsinline
+                           x5-playsinline
+                           x5-video-player-type="h5-page"
+                           preload="none"
+                           controls
+                           poster="">
+                        <source id="videoSource" src="" type="video/mp4">
+                        您的浏览器暂不支持播放该视频
+                    </video>
+                    <div class="video-overlay-poster" id="videoOverlay">
+                        <div class="play-big-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <div class="video-tip">25s 婚礼电影请柬 · BGM《It's You》</div>
+                    </div>
+                    <div class="video-fallback" id="videoFallback">
+                        <div style="font-size:28px;">🎞️</div>
+                        <div id="videoFallbackText">视频请柬加载中…</div>
+                        <code id="videoFallbackPath"></code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.5 小红书同款·童年大头贴手绘拼贴卡片 -->
+            <div class="glass-card childhood-card">
+                <div class="childhood-header-doodle">Invitation</div>
+                <div class="childhood-tag-doodle">Happy moment × Me &amp; you</div>
+                
+                <div class="childhood-avatars-row">
+                    <!-- 新郎童年大头贴 -->
+                    <div class="childhood-person">
+                        <div class="childhood-avatar-box">
+                            <img src="assets/childhood/avatar_boy.png" alt="陈光烨童年照" loading="lazy" decoding="async">
+                        </div>
+                        <div class="childhood-name-label">陈光烨</div>
+                    </div>
+                    
+                    <!-- 爱心丝带红心 -->
+                    <div class="childhood-heart-knot">
+                        <div>🎀</div>
+                        <div style="font-size:20px; margin-top:-4px;">❤️</div>
+                    </div>
+
+                    <!-- 新娘童年大头贴 -->
+                    <div class="childhood-person">
+                        <div class="childhood-avatar-box">
+                            <img src="assets/childhood/avatar_girl.png" alt="贺瑶瑶童年照" loading="lazy" decoding="async">
+                        </div>
+                        <div class="childhood-name-label">贺瑶瑶</div>
+                    </div>
+                </div>
+
+                <!-- 走心致谢文案 -->
+                <div class="childhood-copy-body">
+                    <p>当你收到这封邀请函时</p>
+                    <p>我们已经开始期待着和你的见面</p>
+                    <p style="margin: 10px 0 6px 0; font-weight: 700; color: var(--gold-light);">人生三万天</p>
+                    <p>很感谢在这一天你专为我们而来</p>
+                    <p>希望这一天也能给你带去奇妙的体验</p>
+                    <div class="childhood-smiley">:)</div>
+                </div>
+            </div>
+
+            <!-- 2.8 爱情里程碑纪事（从学校走进婚姻的殿堂） -->
+            <div class="glass-card milestone-card">
+                <div class="card-header">
+                    <div class="card-title">📖 我们的故事 · 从校园到婚纱</div>
+                    <div class="card-subtitle">OUR LOVE MILESTONES</div>
+                </div>
+
+                <!-- 节点 1：相恋 -->
+                <div class="milestone-item">
+                    <div class="milestone-date">2020.10.28 <span>相恋</span></div>
+                    <div class="milestone-tagline">&lt; 于万千人海，有幸在校园遇见你 &gt;</div>
+                </div>
+
+                <!-- 订婚举杯大喜合照插图 -->
+                <div class="milestone-center-photo" style="margin: 14px 0;">
+                    <img src="assets/gallery/engagement_toast.jpg" alt="陈光烨 &amp; 贺瑶瑶 · 订婚举杯欢聚" loading="lazy" decoding="async">
+                </div>
+
+                <!-- 节点 2：订婚 -->
+                <div class="milestone-item">
+                    <div class="milestone-date">2026.06.21 <span>订婚</span></div>
+                    <div class="milestone-tagline">&lt; 予你期许，共赴将来 &gt;</div>
+                </div>
+
+                <!-- 新疆雪山花门大主纱 · 挥手誓言合照插图 -->
+                <div class="milestone-center-photo" style="margin: 14px 0;">
+                    <img src="assets/gallery/img_5199.jpg" alt="陈光烨 &amp; 贺瑶瑶 · 新疆雪山主婚纱照" loading="lazy" decoding="async">
+                </div>
+
+                <!-- 节点 3：结婚 -->
+                <div class="milestone-item">
+                    <div class="milestone-date">2026.12.26 <span>结婚</span></div>
+                    <div class="milestone-tagline">&lt; 从学校走进婚姻的殿堂，岁岁年年皆是你 &gt;</div>
+                </div>
+            </div>
+
+            <!-- 3. 浪漫相片集 / 我们的故事画廊（板块5） -->
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-title">📷 我们的浪漫印记</div>
+                    <div class="card-subtitle">PHOTO GALLERY</div>
+                </div>
+                
+                <div class="gallery-chapters-wrap">
+                    <!-- 章节 1：青葱校园与毕业成长 -->
+                    <div class="gallery-chapter-box">
+                        <div class="gallery-chapter-tag">CHAPTER 01 · 青葱校园</div>
+                        <div class="gallery-main-frame" style="margin-bottom: 10px;">
+                            <img src="assets/gallery/grad_undergrad.jpg" alt="本科毕业合影" class="gallery-full-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gallery-dual-frames">
+                            <div class="gallery-sub-frame">
+                                <img src="assets/gallery/grad_lake_bench.jpg" alt="校园湖畔长椅背影" loading="lazy" decoding="async">
+                            </div>
+                            <div class="gallery-sub-frame">
+                                <img src="assets/gallery/grad_master.jpg" alt="研究生毕业手捧花合影" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                        <div class="gallery-caption">“从校园初见，到硕士毕业时身旁的每一次笃定相伴”</div>
+                    </div>
+
+                    <!-- 章节 2：携手走过的路 -->
+                    <div class="gallery-chapter-box">
+                        <div class="gallery-chapter-tag">CHAPTER 02 · 携手走过的路</div>
+                        <div class="gallery-main-frame" style="margin-bottom: 10px;">
+                            <img src="assets/gallery/travel_beach_ship.jpg" alt="海边看海背影与轮船" class="gallery-full-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gallery-dual-frames">
+                            <div class="gallery-sub-frame">
+                                <img src="assets/gallery/travel_changsha_parallel.jpg" alt="长沙打卡旅行自拍" loading="lazy" decoding="async">
+                            </div>
+                            <div class="gallery-sub-frame">
+                                <img src="assets/gallery/travel_hogwarts_parallel.jpg" alt="霍格沃茨魔法城堡夜景" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                        <div class="gallery-caption">“相伴六载，走过许多城市与山海，最美的风景依然是身旁的你”</div>
+                    </div>
+
+                    <!-- 章节 3：领证与求婚搞怪日常 -->
+                    <div class="gallery-chapter-box">
+                        <div class="gallery-chapter-tag">CHAPTER 03 · 执手领证</div>
+                        <div class="gallery-main-frame" style="margin-bottom: 10px;">
+                            <img src="assets/gallery/proposal_veil.jpg" alt="浪漫求婚现场头纱合影" class="gallery-full-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="gallery-dual-frames">
+                            <div class="gallery-sub-frame">
+                                <img src="assets/gallery/mcdonalds_proposal.jpg" alt="Marry Me &amp; Yes I do 求婚手牌" loading="lazy" decoding="async">
+                            </div>
+                            <div class="gallery-sub-frame">
+                                <img src="assets/gallery/wedding_cert.jpg" alt="大红喜字结婚证" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                        <div class="gallery-caption">“从学校走进婚姻的殿堂，余生请多关照”</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 时间 / 地点 / 导航 / 倒计时 -->
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-title">📍 婚礼时间与地点</div>
+                    <div class="card-subtitle">LOCATION &amp; COUNTDOWN</div>
+                </div>
+
+                <div class="hotel-name" id="venueName">韶关始兴石湖酒店</div>
+                <div class="hotel-address" id="venueAddress">广东省韶关市始兴县 · 石湖酒店</div>
+
+                <div class="nav-btn-group" id="navGroup">
+                    <a class="nav-btn" id="navAmap" href="#" target="_blank" rel="noopener">🧭 高德地图导航</a>
+                    <a class="nav-btn" id="navQQ" href="#" target="_blank" rel="noopener">🗺️ 腾讯地图导航</a>
+                </div>
+
+                <div class="countdown-grid" id="countdownGrid">
+                    <div class="count-unit">
+                        <div class="count-num" id="cdDays">--</div>
+                        <div class="count-label">DAYS 天</div>
+                    </div>
+                    <div class="count-unit">
+                        <div class="count-num" id="cdHours">--</div>
+                        <div class="count-label">HOURS 时</div>
+                    </div>
+                    <div class="count-unit">
+                        <div class="count-num" id="cdMinutes">--</div>
+                        <div class="count-label">MINS 分</div>
+                    </div>
+                    <div class="count-unit">
+                        <div class="count-num" id="cdSeconds">--</div>
+                        <div class="count-label">SECS 秒</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4.5 婚礼流程 -->
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-title">⏳ 婚礼流程</div>
+                    <div class="card-subtitle">WEDDING SCHEDULE</div>
+                </div>
+                <div class="timeline-wrap">
+                    <div class="timeline-node">
+                        <div class="timeline-time">16:30</div>
+                        <div class="timeline-title">迎宾入场 · 签到留念</div>
+                        <div class="timeline-detail">新人迎宾，拍摄签到，领取互动道具与专属心意</div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-time">17:30</div>
+                        <div class="timeline-title">冬日游园 · 自由欢聚</div>
+                        <div class="timeline-detail">沉浸式游园互动体验，享用精美茶歇与特调饮品</div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-time">18:30</div>
+                        <div class="timeline-title">晚宴开席 · 举杯同庆</div>
+                        <div class="timeline-detail">晚筵正式开席，围坐畅叙，举杯共度温暖良辰</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 宾客回执 -->
+            <div class="glass-card" id="rsvpSection">
+                <div class="card-header">
+                    <div class="card-title">💌 宾客出席回执</div>
+                    <div class="card-subtitle">RSVP</div>
+                </div>
+
+                <div class="pill-soft" id="rsvpDeadline">请于 12 月 18 日前回复</div>
+
+                <!-- 已提交态 -->
+                <div class="submitted-card" id="submittedCard">
+                    <div class="submitted-emoji">💌</div>
+                    <div class="submitted-title">回执已收到，谢谢你！</div>
+                    <div class="submitted-detail" id="submittedDetail"></div>
+                    <button type="button" class="btn-ghost" id="editRsvpBtn">修改我的回执</button>
+                </div>
+
+                <!-- 表单 -->
+                <form id="rsvpForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="guestName">您的姓名 <span class="req">*</span></label>
+                        <input type="text" id="guestName" class="form-control" maxlength="20"
+                               autocomplete="name" placeholder="请输入您的真实姓名">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="guestPhone">手机号 <span class="req">*</span></label>
+                        <input type="tel" id="guestPhone" class="form-control" maxlength="11"
+                               inputmode="numeric" autocomplete="tel" placeholder="11 位手机号，便于接送与住宿联络">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">是否出席 <span class="req">*</span></label>
+                        <div class="radio-pills">
+                            <label>
+                                <input type="radio" name="attendStatus" value="attend" checked>
+                                <div class="radio-pill-label">💍 欣然出席</div>
+                            </label>
+                            <label>
+                                <input type="radio" name="attendStatus" value="decline">
+                                <div class="radio-pill-label">💌 遗憾祝福</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="collapsible" id="attendDetails">
+                        <!-- 人数 -->
+                        <div class="form-group">
+                            <label class="form-label">出席人数</label>
+                            <div class="stepper-row">
+                                <span class="stepper-label">成人</span>
+                                <div class="stepper-ctrl">
+                                    <div class="stepper-btn" data-step="adult" data-delta="-1" role="button">−</div>
+                                    <div class="stepper-val" id="adultCount">1</div>
+                                    <div class="stepper-btn" data-step="adult" data-delta="1" role="button">+</div>
+                                </div>
+                            </div>
+                            <div class="stepper-row">
+                                <span class="stepper-label">儿童</span>
+                                <div class="stepper-ctrl">
+                                    <div class="stepper-btn" data-step="child" data-delta="-1" role="button">−</div>
+                                    <div class="stepper-val" id="childCount">0</div>
+                                    <div class="stepper-btn" data-step="child" data-delta="1" role="button">+</div>
+                                </div>
+                            </div>
+                            <div class="form-hint">含您本人在内，方便我们安排座位与餐食</div>
+                        </div>
+
+                        <!-- 住宿 -->
+                        <div class="form-group">
+                            <label class="form-label">🏨 住宿安排</label>
+                            <div class="option-stack" id="hotelStack"></div>
+                        </div>
+
+                        <div class="collapsible hidden" id="roomGroup">
+                            <div class="form-group">
+                                <label class="form-label">需要房间数</label>
+                                <div class="stepper-row">
+                                    <span class="stepper-label">间</span>
+                                    <div class="stepper-ctrl">
+                                        <div class="stepper-btn" data-step="room" data-delta="-1" role="button">−</div>
+                                        <div class="stepper-val" id="roomCount">1</div>
+                                        <div class="stepper-btn" data-step="room" data-delta="1" role="button">+</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 接送 -->
+                        <div class="form-group">
+                            <label class="form-label">🚗 接送安排</label>
+                            <div class="option-stack" id="shuttleStack"></div>
+                        </div>
+
+                        <div class="collapsible hidden" id="shuttleGroup">
+                            <div class="form-group">
+                                <label class="form-label" for="stationSelect">到达站点</label>
+                                <select class="form-control" id="stationSelect"></select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="arrivalTime">预计到达时间 / 车次 <span class="req">*</span></label>
+                                <input type="text" id="arrivalTime" class="form-control" maxlength="40"
+                                       placeholder="例：12月25日 15:20 / G1024 次">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">返程</label>
+                                <div class="radio-pills">
+                                    <label>
+                                        <input type="radio" name="shuttleReturn" value="no" checked>
+                                        <div class="radio-pill-label">不需要送站</div>
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="shuttleReturn" value="yes">
+                                        <div class="radio-pill-label">需要送站</div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="guestBlessing">给我们的祝福</label>
+                        <textarea id="guestBlessing" rows="3" class="form-control" maxlength="200"
+                                  placeholder="写一句想对光烨和瑶瑶说的话（会出现在我们的婚礼纪念册里）"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">✨ 确认提交回执</button>
+                    <div class="form-hint" style="text-align:center;margin-top:12px;">
+                        提交后如行程有变，可随时回到本页修改
+                    </div>
+                </form>
+            </div>
+
+            <!-- 页脚 -->
+            <div class="footer-wrap">
+                <div>CHEN GUANGYE &amp; HE YAOYAO</div>
+                <div style="margin-top:4px;">2026.12.26 · SHIXING · SHAOGUAN</div>
+                <a class="admin-trigger" href="admin.html">新人后台 · 回执统计</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 成功弹层 -->
+    <div class="modal-mask" id="successModal">
+        <div class="success-box">
+            <div class="success-icon">🎉</div>
+            <div class="success-title" id="successTitle">回执提交成功</div>
+            <div class="success-desc" id="successDesc">
+                谢谢你！我们已经收到你的回复，期待 12 月 26 日在冬日游园会见到你。
+            </div>
+            <button class="modal-close-btn" id="successCloseBtn">返回请柬</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- 全局大图预览 Lightbox -->
+    <div id="imageLightbox" class="image-lightbox">
+        <img id="lightboxImg" src="" alt="预览大图">
+    </div>
+
+    <script src="config.js?v=20261201_8"></script>
+    <script src="app.js?v=20261201_8"></script>
 </body>
 </html>
