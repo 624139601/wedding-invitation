@@ -404,17 +404,12 @@
           prePlay.then(function () {
             v.pause();
             v.currentTime = 0;
-          }).catch(function () {
-            v.muted = true;
-            v.play().then(function () {
-              v.pause();
-              v.currentTime = 0;
-            }).catch(function () {});
-          });
+          }).catch(function () {});
         }
       }
     } catch (e) {}
   }
+  window.openEnvelope = openEnvelope;
 
   var openBtn = $('openInviteBtn');
   if (openBtn) {
@@ -586,6 +581,7 @@
       station: status === 'attend' && shuttleEl && shuttleEl.value === 'need' ? $('stationSelect').value : '',
       arrivalTime: status === 'attend' && shuttleEl && shuttleEl.value === 'need' ? $('arrivalTime').value.trim() : '',
       shuttleReturn: status === 'attend' && retEl && retEl.value === 'yes',
+      notes: $('guestNotes') ? $('guestNotes').value.trim() : '',
       blessing: $('guestBlessing').value.trim()
     };
   }
@@ -640,6 +636,12 @@
       rows.push(['接送', rec.shuttle === 'need'
         ? (STATION_LABEL[rec.station] || rec.station) + ' · ' + (rec.arrivalTime || '') + (rec.shuttleReturn ? ' · 需送站' : '')
         : '自行前往']);
+      if (rec.notes) {
+        rows.push(['备注', rec.notes]);
+      }
+      if (rec.blessing) {
+        rows.push(['祝福', rec.blessing]);
+      }
     }
 
     var html = '';
@@ -666,6 +668,7 @@
     if (!rec) return;
     $('guestName').value = rec.name || '';
     $('guestPhone').value = rec.phone || '';
+    if ($('guestNotes')) $('guestNotes').value = rec.notes || '';
     $('guestBlessing').value = rec.blessing || '';
 
     var setRadio = function (name, val) {
@@ -758,6 +761,13 @@
                 text: {
                   tag: 'lark_md',
                   content: '**🚗 接送安排**\n' + shuttleTxt
+                }
+              },
+              {
+                is_short: false,
+                text: {
+                  tag: 'lark_md',
+                  content: '**📝 住宿/行程备注**\n' + (p.notes || '（无特殊备注）')
                 }
               },
               {
