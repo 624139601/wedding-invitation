@@ -75,10 +75,9 @@
     var video = $('weddingVideo');
     var src = (CFG.video && CFG.video.src) || '';
     if (src) {
-      video.src = src;
       var vs = $('videoSource');
-      if (vs) vs.src = src;
-      if (CFG.video && CFG.video.poster) video.poster = CFG.video.poster;
+      if (vs && !vs.src) vs.src = src;
+      if (CFG.video && CFG.video.poster && !video.poster) video.poster = CFG.video.poster;
     }
 
     $('videoFallbackPath').textContent = src;
@@ -433,7 +432,7 @@
       p.then(function () {
         overlay.style.opacity = '0';
         setTimeout(function () { overlay.style.display = 'none'; }, 200);
-      }).catch(function () {
+      }).catch(function (err) {
         // 若带声起播受阻，降级为静音丝滑起播
         if (unmute) {
           video.muted = true;
@@ -443,10 +442,10 @@
             var unlockAudio = function () {
               video.muted = false;
               document.removeEventListener('click', unlockAudio);
-              document.removeEventListener('touchend', unlockAudio);
+              document.removeEventListener('touchstart', unlockAudio);
             };
             document.addEventListener('click', unlockAudio, { once: true });
-            document.addEventListener('touchend', unlockAudio, { once: true });
+            document.addEventListener('touchstart', unlockAudio, { once: true });
           }).catch(function () {
             overlay.style.opacity = '1';
             overlay.style.display = 'flex';
@@ -464,12 +463,13 @@
     }
   }
 
-  overlay.addEventListener('click', function () {
+  overlay.addEventListener('click', function (e) {
     startPlayVideo(true);
   });
-  overlay.addEventListener('touchend', function (e) {
-    e.preventDefault();
-    startPlayVideo(true);
+  video.addEventListener('click', function () {
+    if (video.paused) {
+      startPlayVideo(true);
+    }
   });
 
   video.addEventListener('playing', function () {
