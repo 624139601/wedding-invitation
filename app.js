@@ -392,6 +392,15 @@
     }, 600);
 
     try { playMusic(); } catch (e) {}
+
+    // 利用开屏物理点击手势，立即触发后台静默预加载
+    try {
+      var v = $('weddingVideo');
+      if (v) {
+        v.preload = 'auto';
+        if (v.load) v.load();
+      }
+    } catch (e) {}
   }
   window.openEnvelope = openEnvelope;
 
@@ -426,36 +435,28 @@
   function startPlayVideo(unmute) {
     if (CFG.video && CFG.video.hasOwnAudio) pauseMusic();
     if (unmute) video.muted = false;
-    video.controls = true;
     var p = video.play();
     if (p && p.then) {
       p.then(function () {
         overlay.style.opacity = '0';
         setTimeout(function () { overlay.style.display = 'none'; }, 200);
-      }).catch(function (err) {
+      }).catch(function () {
         // 若带声起播受阻，降级为静音丝滑起播
-        if (unmute) {
-          video.muted = true;
-          video.play().then(function () {
-            overlay.style.opacity = '0';
-            setTimeout(function () { overlay.style.display = 'none'; }, 200);
-            var unlockAudio = function () {
-              video.muted = false;
-              document.removeEventListener('click', unlockAudio);
-              document.removeEventListener('touchstart', unlockAudio);
-            };
-            document.addEventListener('click', unlockAudio, { once: true });
-            document.addEventListener('touchstart', unlockAudio, { once: true });
-          }).catch(function () {
-            overlay.style.opacity = '1';
-            overlay.style.display = 'flex';
-            video.controls = false;
-          });
-        } else {
+        video.muted = true;
+        video.play().then(function () {
+          overlay.style.opacity = '0';
+          setTimeout(function () { overlay.style.display = 'none'; }, 200);
+          var unlockAudio = function () {
+            video.muted = false;
+            document.removeEventListener('click', unlockAudio);
+            document.removeEventListener('touchstart', unlockAudio);
+          };
+          document.addEventListener('click', unlockAudio, { once: true });
+          document.addEventListener('touchstart', unlockAudio, { once: true });
+        }).catch(function () {
           overlay.style.opacity = '1';
           overlay.style.display = 'flex';
-          video.controls = false;
-        }
+        });
       });
     } else {
       overlay.style.opacity = '0';
@@ -463,7 +464,7 @@
     }
   }
 
-  overlay.addEventListener('click', function (e) {
+  overlay.addEventListener('click', function () {
     startPlayVideo(true);
   });
   video.addEventListener('click', function () {
@@ -475,14 +476,12 @@
   video.addEventListener('playing', function () {
     overlay.style.opacity = '0';
     setTimeout(function () { overlay.style.display = 'none'; }, 200);
-    video.controls = true;
     if (CFG.video && CFG.video.hasOwnAudio) pauseMusic();
   });
 
   video.addEventListener('ended', function () {
     overlay.style.display = 'flex';
     overlay.style.opacity = '1';
-    video.controls = false;
     if (CFG.video && CFG.video.hasOwnAudio) playMusic();
   });
 
@@ -490,7 +489,6 @@
     if (video.ended) {
       overlay.style.display = 'flex';
       overlay.style.opacity = '1';
-      video.controls = false;
       if (CFG.video && CFG.video.hasOwnAudio) playMusic();
     }
   });
@@ -512,6 +510,21 @@
 
   if (!(CFG.video && CFG.video.src)) {
     showVideoFallback('还没有放入视频文件');
+  }
+
+  // 下滑到视频区域自动流畅起播 (IntersectionObserver)
+  var hasAutoplayed = false;
+  if ('IntersectionObserver' in window) {
+    var videoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !hasAutoplayed) {
+          hasAutoplayed = true;
+          startPlayVideo(true);
+        }
+      });
+    }, { threshold: 0.30 });
+    var vSection = $('videoSection') || video.parentNode;
+    if (vSection) videoObserver.observe(vSection);
   }
 
   // 全屏按钮（iOS 需 webkitEnterFullscreen）
