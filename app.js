@@ -427,13 +427,14 @@
   function startPlayVideo(unmute) {
     if (CFG.video && CFG.video.hasOwnAudio) pauseMusic();
     if (unmute) video.muted = false;
+    video.controls = true;
     var p = video.play();
     if (p && p.then) {
       p.then(function () {
         overlay.style.opacity = '0';
         setTimeout(function () { overlay.style.display = 'none'; }, 200);
       }).catch(function () {
-        // 若带声起播受阻（安卓/部分微信内核策略），降级为静音丝滑起播
+        // 若带声起播受阻，降级为静音丝滑起播
         if (unmute) {
           video.muted = true;
           video.play().then(function () {
@@ -449,10 +450,12 @@
           }).catch(function () {
             overlay.style.opacity = '1';
             overlay.style.display = 'flex';
+            video.controls = false;
           });
         } else {
           overlay.style.opacity = '1';
           overlay.style.display = 'flex';
+          video.controls = false;
         }
       });
     } else {
@@ -472,13 +475,22 @@
   video.addEventListener('playing', function () {
     overlay.style.opacity = '0';
     setTimeout(function () { overlay.style.display = 'none'; }, 200);
+    video.controls = true;
     if (CFG.video && CFG.video.hasOwnAudio) pauseMusic();
+  });
+
+  video.addEventListener('ended', function () {
+    overlay.style.display = 'flex';
+    overlay.style.opacity = '1';
+    video.controls = false;
+    if (CFG.video && CFG.video.hasOwnAudio) playMusic();
   });
 
   video.addEventListener('pause', function () {
     if (video.ended) {
-      overlay.style.opacity = '1';
       overlay.style.display = 'flex';
+      overlay.style.opacity = '1';
+      video.controls = false;
       if (CFG.video && CFG.video.hasOwnAudio) playMusic();
     }
   });
@@ -500,21 +512,6 @@
 
   if (!(CFG.video && CFG.video.src)) {
     showVideoFallback('还没有放入视频文件');
-  }
-
-  // 下滑到视频区域自动流畅起播 (IntersectionObserver)
-  var hasAutoplayed = false;
-  if ('IntersectionObserver' in window) {
-    var videoObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting && !hasAutoplayed) {
-          hasAutoplayed = true;
-          startPlayVideo(true);
-        }
-      });
-    }, { threshold: 0.35 });
-    var vSection = $('videoSection') || video.parentNode;
-    if (vSection) videoObserver.observe(vSection);
   }
 
   // 全屏按钮（iOS 需 webkitEnterFullscreen）
