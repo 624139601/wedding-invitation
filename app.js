@@ -79,7 +79,6 @@
       var vs = $('videoSource');
       if (vs) vs.src = src;
       if (CFG.video && CFG.video.poster) video.poster = CFG.video.poster;
-      video.load();
     }
 
     $('videoFallbackPath').textContent = src;
@@ -394,20 +393,6 @@
     }, 600);
 
     try { playMusic(); } catch (e) {}
-
-    // 关键优化：利用开屏点击真实手势，预热视频播放通道，获取微信与移动端自动起播权限
-    try {
-      var v = $('weddingVideo');
-      if (v) {
-        var prePlay = v.play();
-        if (prePlay && prePlay.then) {
-          prePlay.then(function () {
-            v.pause();
-            v.currentTime = 0;
-          }).catch(function () {});
-        }
-      }
-    } catch (e) {}
   }
   window.openEnvelope = openEnvelope;
 
@@ -439,13 +424,63 @@
     if (wrap) wrap.classList.add('no-video');
   }
 
-  overlay.addEventListener('click', function () {
-    overlay.style.opacity = '0';
-    setTimeout(function () { overlay.style.display = 'none'; }, 350);
+  function startPlayVideo(unmute) {
     if (CFG.video && CFG.video.hasOwnAudio) pauseMusic();
-    video.muted = false;
+    if (unmute) video.muted = false;
     var p = video.play();
-    if (p && p.catch) p.catch(function () {});
+    if (p && p.then) {
+      p.then(function () {
+        overlay.style.opacity = '0';
+        setTimeout(function () { overlay.style.display = 'none'; }, 200);
+      }).catch(function () {
+        // 若带声起播受阻（安卓/部分微信内核策略），降级为静音丝滑起播
+        if (unmute) {
+          video.muted = true;
+          video.play().then(function () {
+            overlay.style.opacity = '0';
+            setTimeout(function () { overlay.style.display = 'none'; }, 200);
+            var unlockAudio = function () {
+              video.muted = false;
+              document.removeEventListener('click', unlockAudio);
+              document.removeEventListener('touchend', unlockAudio);
+            };
+            document.addEventListener('click', unlockAudio, { once: true });
+            document.addEventListener('touchend', unlockAudio, { once: true });
+          }).catch(function () {
+            overlay.style.opacity = '1';
+            overlay.style.display = 'flex';
+          });
+        } else {
+          overlay.style.opacity = '1';
+          overlay.style.display = 'flex';
+        }
+      });
+    } else {
+      overlay.style.opacity = '0';
+      setTimeout(function () { overlay.style.display = 'none'; }, 200);
+    }
+  }
+
+  overlay.addEventListener('click', function () {
+    startPlayVideo(true);
+  });
+  overlay.addEventListener('touchend', function (e) {
+    e.preventDefault();
+    startPlayVideo(true);
+  });
+
+  video.addEventListener('playing', function () {
+    overlay.style.opacity = '0';
+    setTimeout(function () { overlay.style.display = 'none'; }, 200);
+    if (CFG.video && CFG.video.hasOwnAudio) pauseMusic();
+  });
+
+  video.addEventListener('pause', function () {
+    if (video.ended) {
+      overlay.style.opacity = '1';
+      overlay.style.display = 'flex';
+      if (CFG.video && CFG.video.hasOwnAudio) playMusic();
+    }
   });
 
   video.addEventListener('error', function () {
@@ -466,12 +501,6 @@
   if (!(CFG.video && CFG.video.src)) {
     showVideoFallback('还没有放入视频文件');
   }
-  // 播放结束 → 恢复页面音乐
-  video.addEventListener('ended', function () {
-    overlay.style.opacity = '1';
-    overlay.style.display = 'flex';
-    if (CFG.video && CFG.video.hasOwnAudio) playMusic();
-  });
 
   // 下滑到视频区域自动流畅起播 (IntersectionObserver)
   var hasAutoplayed = false;
@@ -480,31 +509,7 @@
       entries.forEach(function (entry) {
         if (entry.isIntersecting && !hasAutoplayed) {
           hasAutoplayed = true;
-          overlay.style.opacity = '0';
-          setTimeout(function () { overlay.style.display = 'none'; }, 350);
-          if (CFG.video && CFG.video.hasOwnAudio) pauseMusic();
-          
-          video.muted = false;
-          var p = video.play();
-          if (p && p.catch) {
-            p.catch(function () {
-              // 若浏览器安全策略拦截有声起播，立即平滑转为静音自动起播
-              video.muted = true;
-              video.play().then(function () {
-                // 点击页面任意位置解锁原声
-                var unlockAudio = function () {
-                  video.muted = false;
-                  document.removeEventListener('click', unlockAudio);
-                  document.removeEventListener('touchstart', unlockAudio);
-                };
-                document.addEventListener('click', unlockAudio, { once: true });
-                document.addEventListener('touchstart', unlockAudio, { once: true });
-              }).catch(function () {
-                overlay.style.opacity = '1';
-                overlay.style.display = 'flex';
-              });
-            });
-          }
+          startPlayVideo(true);
         }
       });
     }, { threshold: 0.35 });

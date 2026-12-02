@@ -87,11 +87,13 @@
                 </div>
                 <div class="video-wrapper">
                     <video id="weddingVideo"
-                           playsinline
-                           webkit-playsinline
-                           x5-playsinline
+                           playsinline="true"
+                           webkit-playsinline="true"
+                           x5-playsinline="true"
                            x5-video-player-type="h5-page"
-                           preload="auto"
+                           x5-video-player-fullscreen="false"
+                           x5-video-orientation="portraint"
+                           preload="metadata"
                            controls
                            poster="assets/video/video_poster.jpg">
                         <source id="videoSource" src="assets/video/wedding.mp4" type="video/mp4">
