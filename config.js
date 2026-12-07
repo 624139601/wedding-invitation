@@ -17,18 +17,16 @@ window.WEDDING_CONFIG = {
   dateShort: '2026.12.26',
 
   venue: {
-    name: '韶关始兴石湖酒店',
-    hall: '宴会厅',
-    address: '广东省韶关市始兴县 · 石湖酒店',
-    city: '韶关'
+    name: '石湖宴府',
+    city: '韶关市',
+    address: '广东省韶关市始兴县 · 石湖宴府',
+    hall: '宴会厅'
   },
-
   map: {
-    lng: '',
+    keyword: '始兴石湖宴府',
+    region: '韶关市',
     lat: '',
-    keyword: '始兴石湖酒店',
-    region: '韶关'
-  },
+    lng:
 
   video: {
     src: 'assets/video/wedding.mp4',
