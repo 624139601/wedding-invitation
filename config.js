@@ -1,81 +1,68 @@
-/**
- * 婚礼 H5 电子请柬 · 对外配置（此文件会被浏览器公开访问，不要放密码）
- * 新人只需改这个文件，页面文案/视频/地图/表单选项会自动跟着变。
- */
+/* 婚礼电子请柬 · 核心配置 */
 window.WEDDING_CONFIG = {
+  // 基础信息
   couple: {
     groom: '陈光烨',
     bride: '贺瑶瑶',
-    groomEn: 'CHEN GUANGYE',
-    brideEn: 'HE YAOYAO',
     monogram: 'C & H'
   },
-
-  // 婚礼时间（北京时间 / UTC+8）。倒计时以此为准。
-  datetime: '2026-12-26T16:30:00+08:00',
-  datetimeText: '2026.12.26 周六 · 16:30 迎宾入场 / 18:30 开席',
+  date: '2026-12-26T18:30:00+08:00',
   dateShort: '2026.12.26',
+  dateDisplay: '2026年12月26日 星期六',
+  timeDisplay: '16:30 迎宾入场 ✦ 18:30 晚宴开席',
 
+  // 地点与导航
   venue: {
-    name: '石湖宴府',
+    name: '韶关始兴石湖酒店',
     city: '韶关市',
-    address: '广东省韶关市始兴县 · 石湖宴府',
+    address: '广东省韶关市始兴县 · 石湖酒店',
     hall: '宴会厅'
   },
   map: {
-    keyword: '始兴石湖宴府',
+    keyword: '石湖酒店',
     region: '韶关市',
     lat: '',
-    lng:
+    lng: ''
+  },
 
+  // 视频请柬
   video: {
     src: 'assets/video/wedding.mp4',
-    poster: 'assets/master_cover_poster.jpg',
+    poster: 'assets/video/video_poster.jpg',
     hasOwnAudio: true
   },
 
+  // 背景音乐
   music: {
     src: 'assets/music/its-you.mp3',
-    title: "It's You"
+    title: "It's You - 刘宪华"
   },
 
-  rsvpDeadlineText: '请于 12 月 18 日前回复，方便我们安排席位与住宿',
+  // 回执接口
+  apiBase: 'https://open.feishu.cn/open-apis/bot/v2/hook/d5e16506-b440-466b-ac6f-1cc353b4725d',
+  rsvpDeadlineText: '请于 12 月 18 日前回复',
 
-  form: {
-    hotels: [
-      { value: 'none', label: '不需要安排住宿（本地 / 自理）', nights: 0 },
-      { value: 'n25', label: '需要 1 晚 · 12月25日（婚礼前夜）', nights: 1 },
-      { value: 'n26', label: '需要 1 晚 · 12月26日（婚礼当晚）', nights: 1 },
-      { value: 'n2', label: '需要 2 晚 · 12月25日 ~ 26日', nights: 2 }
-    ],
-    stations: [
-      { value: 'shaoguan', label: '韶关站（高铁）' },
-      { value: 'shaoguandong', label: '韶关东站（普速）' },
-      { value: 'other', label: '其他 / 自驾' }
-    ],
-    maxAdults: 10,
-    maxChildren: 10,
-    maxRooms: 4
-  },
-
+  // 游园会区域
   zones: [
-    {
-      icon: '🎮',
-      name: '区域一：竞技挑战 & 婚礼盲盒娃娃机',
-      desc: '套圈、桌面冰壶等 10 秒轻挑战赢取专属代币，投币畅玩娃娃机，抓取婚礼限定盲盒与大奖。'
-    },
-    {
-      icon: '📸',
-      name: '区域二：Photobooth 拍立得 & 手作坊',
-      desc: '拍立得拍一张、写一句祝福贴上照片墙，即可兑换一张刮刮乐；还能亲手串珠、调配冬日香囊带走。'
-    },
-    {
-      icon: '🍷',
-      name: '区域三：冬日暖饮 & 微醺甜点吧',
-      desc: '现煮肉桂香橙热红酒、冬日特调无酒精饮、法式一口甜点，随时补给、随时聊天。'
-    }
+    { icon: '🎯', name: '竞技挑战区', desc: '趣味通关赚取游戏硬币，赢取专属婚礼盲盒' },
+    { icon: '📸', name: '拍立得 & DIY', desc: '定格手作温暖回忆，换取开运彩票与好礼' },
+    { icon: '🍹', name: '甜品与特调吧', desc: '冬日热红酒、精美茶歇与微醺特调饮品' }
   ],
 
-  feishuWebhook: 'https://open.feishu.cn/open-apis/bot/v2/hook/d5e16506-b440-466b-ac6f-1cc353b4725d',
-  apiBase: ''
+  // 表单选项
+  form: {
+    maxAdults: 10,
+    maxChildren: 10,
+    maxRooms: 4,
+    hotels: [
+      { value: 'none', label: '不需要安排住宿' },
+      { value: 'need_1', label: '需要安排 1 晚住宿（12月26日晚）' },
+      { value: 'need_2', label: '需要安排 2 晚住宿（12月25日 - 26日）' }
+    ],
+    stations: [
+      { value: 'shaoguan', label: '韶关站（高铁站）' },
+      { value: 'shaoguandong', label: '韶关东站（普速站）' },
+      { value: 'other', label: '其他地点（请在备注中说明）' }
+    ]
+  }
 };
